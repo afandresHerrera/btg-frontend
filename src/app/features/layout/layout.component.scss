@@ -1,0 +1,42 @@
+.sidenav-container {
+  height: 100%;
+}
+
+.menu-button {
+  display: none;
+  /* Oculto en desktop */
+}
+
+.desktop-buttons {
+  display: flex;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.right-text {
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.content {
+  padding: 1.5rem;
+}
+
+/* Media queries para móviles */
+@media (max-width: 768px) {
+  .menu-button {
+    display: inline-flex;
+    /* Se muestra en móviles */
+  }
+
+  .desktop-buttons {
+    display: none;
+    /* Oculta botones en móviles */
+  }
+
+  .right-text {
+    font-size: 14px;
+  }
+}

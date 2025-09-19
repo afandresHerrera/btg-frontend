@@ -1,0 +1,60 @@
+<div class="funds-container">
+
+  <!-- Balance actual -->
+  <div class="balance">
+    <h2>Current Balance: {{ saldo | currency:'USD':'symbol' }}</h2>
+  </div>
+
+  <!-- Spinner de carga -->
+  <div *ngIf="loading" class="loading">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Loading funds...</p>
+  </div>
+
+  <div class="table-wrapper" *ngIf="!loading">
+    <!-- Tabla de fondos -->
+    <table mat-table [dataSource]="dataSource" *ngIf="!loading" class="mat-elevation-z8">
+
+      <!-- ID -->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef> ID </th>
+        <td mat-cell *matCellDef="let fund"> {{ fund.id }} </td>
+      </ng-container>
+
+      <!-- Name -->
+      <ng-container matColumnDef="nombre">
+        <th mat-header-cell *matHeaderCellDef> Name </th>
+        <td mat-cell *matCellDef="let fund"> {{ fund.nombre }} </td>
+      </ng-container>
+
+      <!-- Minimum Amount -->
+      <ng-container matColumnDef="montoMinimo">
+        <th mat-header-cell *matHeaderCellDef> Minimum Amount </th>
+        <td mat-cell *matCellDef="let fund"> {{ fund.montoMinimo | currency:'USD':'symbol' }} </td>
+      </ng-container>
+
+      <!-- Category -->
+      <ng-container matColumnDef="categoria">
+        <th mat-header-cell *matHeaderCellDef> Category </th>
+        <td mat-cell *matCellDef="let fund"> {{ fund.categoria }} </td>
+      </ng-container>
+
+      <!-- Actions -->
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef> Actions </th>
+        <td mat-cell *matCellDef="let fund">
+          <button mat-raised-button color="primary" (click)="subscribeToFund(fund)"
+            [disabled]="saldo < fund.montoMinimo">
+            Subscribe
+          </button>
+          <button mat-raised-button color="warn" (click)="cancelFund(fund)">
+            Cancel
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+</div>

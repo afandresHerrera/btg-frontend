@@ -1,0 +1,37 @@
+<mat-sidenav-container class="sidenav-container">
+
+  <mat-sidenav #drawer class="sidenav" mode="over">
+    <mat-nav-list>
+      <a mat-list-item routerLink="/funds" (click)="drawer.close()">Funds</a>
+      <a mat-list-item routerLink="/transactions" (click)="drawer.close()">Transactions</a>
+      <a mat-list-item routerLink="/notifications" (click)="drawer.close()">Notifications</a>
+      <a mat-list-item routerLink="/account" (click)="drawer.close()">Account</a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+
+      <!-- Botón hamburguesa solo visible en móviles -->
+      <button mat-icon-button (click)="drawer.toggle()" class="menu-button">
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <!-- Botones visibles solo en desktop -->
+      <div class="desktop-buttons">
+        <button mat-button routerLink="/funds">Funds</button>
+        <button mat-button routerLink="/transactions">Transactions</button>
+        <button mat-button routerLink="/notifications">Notifications</button>
+        <button mat-button routerLink="/account">Account</button>
+      </div>
+
+      <span class="spacer"></span>
+      <span class="right-text">BTG Frontend - Prueba Técnica</span>
+    </mat-toolbar>
+
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

@@ -1,0 +1,38 @@
+.notifications {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px; /* espacio entre tarjetas */
+  padding: 10px 0;
+}
+
+.notification-card {
+  padding: 16px;               /* espacio interno */
+  border-radius: 12px;         /* esquinas redondeadas */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* sombra sutil */
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  }
+
+  mat-card-title {
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 1.1rem;
+  }
+
+  mat-card-content div {
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+}
+
+.no-transactions {
+  text-align: center;
+  margin-top: 3rem;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #666;
+}

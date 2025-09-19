@@ -1,0 +1,16 @@
+<h2>Recent Transactions</h2>
+<!-- Si no hay transacciones -->
+<div *ngIf="recent.length === 0" class="no-transactions">
+    <p>NO HAY NOTIFICACIONES AUN. 🔔</p>
+</div>
+<div class="notifications">
+    <mat-card *ngFor="let n of recent; let i = index" class="notification-card"
+        [style.background-color]="cardColors[i]">
+        <mat-card-title>{{ n.tipo }}</mat-card-title>
+        <mat-card-content>
+            <div><strong>Fund:</strong> {{ n.fondoId }}</div>
+            <div><strong>Amount:</strong> {{ n.monto | currency:'USD' }}</div>
+            <div><strong>Date:</strong> {{ n.fecha | date:'short' }}</div>
+        </mat-card-content>
+    </mat-card>
+</div>
